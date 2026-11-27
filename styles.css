@@ -946,7 +946,7 @@ button {
 /* Section 4: Venue & Map (place.png) */
 .place-content {
   position: absolute;
-  top: 23.5%;
+  top: 22%;
   bottom: 13.5%;
   left: 15.5%;
   right: 15.5%;
@@ -954,7 +954,7 @@ button {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  gap: 2.2cqi;
+  gap: 1.4cqi;
   text-align: center;
 }
 
@@ -989,7 +989,8 @@ button {
   position: relative;
   display: flex;
   width: 100%;
-  aspect-ratio: 16 / 8.5;
+  height: 29cqi;
+  flex-shrink: 0;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -1006,11 +1007,19 @@ button {
 
 .place-photo-box::before {
   position: absolute;
+  z-index: 1;
   inset: 1.2cqi;
   border: 1px solid rgba(240, 216, 156, .38);
   border-radius: 1.2cqi;
   content: '';
   pointer-events: none;
+}
+
+.place-photo-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .place-box-badge {
@@ -1032,7 +1041,8 @@ button {
 
 .place-map-box {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 29cqi;
+  flex-shrink: 0;
   overflow: hidden;
   border: 1.5px solid rgba(167, 124, 63, .75);
   border-radius: 1.8cqi;
@@ -1089,9 +1099,15 @@ button {
 }
 
 .place-footer {
-  color: #6b4524;
+  padding: .7cqi 3cqi;
+  border: 1px solid rgba(167, 124, 63, .45);
+  border-radius: 999px;
+  color: #4a1520;
+  background: rgba(255, 249, 234, .88);
   font-family: 'Amiri', serif;
-  font-size: 2.9cqi;
+  font-size: 3.2cqi;
+  font-weight: 700;
+  box-shadow: 0 .6cqi 1.8cqi rgba(59, 7, 18, .12);
 }
 
 .place-footer span {
