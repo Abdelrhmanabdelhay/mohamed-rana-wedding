@@ -46,6 +46,23 @@ button {
   background: #210910;
 }
 
+.hero.is-loading .curtain-overlay,
+.hero.is-loading .curtain-stage,
+.hero.is-loading .stage,
+.hero.is-loading .stage-vignette,
+.hero.is-loading .stage-glow {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero.is-loading .curtain-overlay,
+.hero.is-loading .curtain-stage,
+.hero.is-loading .stage,
+.hero.is-loading .stage-vignette,
+.hero.is-loading .stage-glow {
+  transition: none;
+}
+
 .stage,
 .stage-vignette,
 .stage-glow {
@@ -127,6 +144,13 @@ button {
   font-weight: 700;
   line-height: 1;
   text-shadow: 0 3px 16px rgba(12, 2, 5, .98), 0 0 28px rgba(240, 216, 156, .45);
+}
+
+.bride-final-meem {
+  display: inline-block;
+  font-size: .82em;
+  line-height: 1;
+  transform: translateY(.02em);
 }
 
 .ampersand {
@@ -1400,32 +1424,56 @@ button {
   }
 
   .hero-copy {
-    top: 5%;
+    top: 3%;
     width: 96%;
+    padding: 8px 10px 10px;
+  }
+
+  .eyebrow {
+    margin-bottom: .12rem;
+    font-size: 1.05rem;
+    line-height: 1.25;
   }
 
   .couple-names {
-    gap: 12px;
+    gap: 8px;
   }
 
   .couple-names h1 {
-    font-size: clamp(2.8rem, 12vw, 4rem);
+    font-size: clamp(2.75rem, 11vw, 3.75rem);
+    line-height: 1.05;
+  }
+
+  .ampersand {
+    font-size: 1.55rem;
   }
 
   .hero-invite {
-    margin-top: .35rem;
+    margin: .38rem 0 .08rem;
+    font-size: 1.05rem;
+  }
+
+  .hero-date {
+    margin: .05rem 0 .08rem;
+    font-size: 1.18rem;
+  }
+
+  .hero-venue {
+    margin: 0 0 .15rem;
+    font-size: 1.02rem;
   }
 
   .countdown {
-    gap: 5px;
+    gap: 4px;
+    margin-top: .12rem;
   }
 
   .countdown div {
-    min-width: 42px;
+    min-width: 40px;
   }
 
   .countdown strong {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
   }
 
   .countdown i {

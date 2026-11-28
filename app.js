@@ -9,6 +9,36 @@
   const songSource = weddingSong.dataset.src.trim();
   let opened = false;
 
+  function preloadImage(src) {
+    return new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve(true);
+      image.onerror = () => resolve(false);
+      image.src = src;
+    });
+  }
+
+  const loadingTimeout = new Promise(resolve => {
+    window.setTimeout(() => resolve(false), 10000);
+  });
+
+  Promise.race([
+    Promise.all([
+      preloadImage('assets/door.jpg'),
+      preloadImage('assets/palace-stage.png')
+    ]),
+    loadingTimeout
+  ]).then(() => {
+    if (document.fonts && document.fonts.ready) {
+      return Promise.race([
+        document.fonts.ready,
+        loadingTimeout
+      ]);
+    }
+  }).finally(() => {
+    hero.classList.remove('is-loading');
+  });
+
   const weddingDate = new Date(2026, 11, 26, 19, 0, 0);
   const two = value => String(value).padStart(2, '0');
 
